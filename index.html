@@ -32,12 +32,13 @@ nav{font-size:.95rem}nav a{color:#2f5bd3}hr{border:0;border-top:1px solid #ddd;m
 <p>Para funcionar, la aplicación guarda en sus propias carpetas, dentro del dispositivo:</p>
 <ul>
 <li>Una copia de cada documento abierto, en la biblioteca de la aplicación, junto con los cambios que se guarden.</li>
-<li>La lista de documentos recientes, la última página vista, los marcadores y las escalas de medición de cada documento.</li>
+<li>La lista de documentos recientes, la última página vista, los marcadores y las escalas de medición de cada documento, y cuáles documentos se crearon en la aplicación.</li>
+<li>Junto a las escalas de medición, una huella del contenido del documento (un número calculado a partir del archivo, con el que no se puede reconstruir), para recuperar la escala si el mismo documento se vuelve a importar.</li>
 <li>Las preferencias de la aplicación, como el tema, el idioma y las opciones de lectura.</li>
-<li>La firma y las iniciales que se dibujen para firmar documentos. Se pueden borrar en Herramientas &gt; Borrar firmas guardadas; las firmas ya puestas en documentos no cambian.</li>
+<li>Las firmas y las iniciales que se dibujen para firmar documentos, con el nombre que se les ponga. Se pueden eliminar una por una al elegir firma (o en Herramientas &gt; Mi firma), o todas en Herramientas &gt; Borrar firmas guardadas; las firmas ya puestas en documentos no cambian.</li>
 <li>Miniaturas de las páginas y, en planos muy grandes, una versión preparada del plano y sus mosaicos de imagen, para abrirlos más rápido.</li>
 <li>Los datos del reconocimiento de texto (OCR), que la aplicación trae incluidos y que se usan solo en el dispositivo.</li>
-<li>Archivos temporales mientras se escanea, se oculta información, se protege con contraseña, se reconoce texto, se comparte, se imprime o se guarda un documento. Se borran al terminar cada operación o, si la aplicación se cerró antes, la próxima vez que se abre (salvo un escaneo sin terminar, que se conserva hasta 7 días para poder continuarlo, como se explica arriba). Las copias que se entregan a otra aplicación al compartir se conservan al menos 24 horas, para que esa aplicación pueda leerlas, y se borran la siguiente vez que se abre Leviathan o se comparte otro documento después de ese plazo.</li>
+<li>Archivos temporales mientras se escanea, se oculta información, se protege con contraseña, se reconoce texto, se comparte, se imprime, se guarda o se exporta un documento. Se borran al terminar cada operación o, si la aplicación se cerró antes, la próxima vez que se abre (salvo un escaneo sin terminar, que se conserva hasta 7 días para poder continuarlo, como se explica arriba). Las copias que se entregan a otra aplicación al compartir se conservan al menos 24 horas, para que esa aplicación pueda leerlas, y se borran la siguiente vez que se abre Leviathan o se comparte otro documento después de ese plazo.</li>
 </ul>
 <p>Las contraseñas que se escriben para abrir o proteger un documento se usan solo en ese momento y no se guardan.</p>
 <h2>Registro de diagnóstico</h2>
@@ -45,8 +46,8 @@ nav{font-size:.95rem}nav a{color:#2f5bd3}hr{border:0;border-top:1px solid #ddd;m
 <h2>Cómo borrar los datos</h2>
 <ul>
 <li>«Quitar de la lista» solo saca un documento de los recientes: el archivo no se borra.</li>
-<li>«Eliminar copia interna» borra del dispositivo la copia que guarda la aplicación, con sus cambios, su miniatura y la versión preparada de los planos grandes (salvo que otra copia idéntica de la biblioteca la siga usando). Pide confirmación porque no se puede deshacer. Nunca borra el archivo original que se abrió desde otra carpeta.</li>
-<li>«Borrar firmas guardadas», en Herramientas, elimina la firma y las iniciales guardadas.</li>
+<li>«Eliminar de Leviathan» borra del dispositivo la copia que guarda la aplicación, con sus cambios, sus marcadores, su miniatura y la versión preparada de los planos grandes (salvo que otra copia idéntica de la biblioteca la siga usando). Se puede elegir uno o varios documentos. Pide confirmación porque no se puede deshacer. Nunca borra el archivo original que se abrió desde otra carpeta. Las escalas de medición y la huella del contenido se conservan, para recuperarlas si el mismo documento se vuelve a importar; se borran al quitar la escala antes de eliminar el documento, al borrar los datos de la aplicación o al desinstalarla.</li>
+<li>«Borrar firmas guardadas», en Herramientas, elimina todas las firmas e iniciales guardadas y sus nombres.</li>
 <li>Los ajustes de Android de la aplicación permiten borrar su caché o todos sus datos.</li>
 <li>Al desinstalar la aplicación, Android borra todo lo que guardó en el dispositivo, incluidas las copias internas de los documentos que no se hayan exportado.</li>
 </ul>
@@ -54,7 +55,7 @@ nav{font-size:.95rem}nav a{color:#2f5bd3}hr{border:0;border-top:1px solid #ddd;m
 <p>Leviathan tiene desactivada la copia de seguridad de Android: le indica al sistema que no incluya sus datos en la copia de seguridad en la nube ni en el paso de datos a un teléfono nuevo. Las copias internas de los documentos, las firmas, los ajustes y los demás datos de la aplicación se quedan solo en el dispositivo. La aplicación no tiene una copia de seguridad propia.</p>
 <p>Por eso, los documentos que solo están en la biblioteca de la aplicación y no se exportaron (con Guardar una copia o Compartir) se pierden al desinstalarla, al borrar sus datos o al cambiar de teléfono. Para conservar un documento, conviene guardar una copia fuera de la aplicación. Esta configuración la aplica Android; algunas herramientas de respaldo o de cambio de teléfono propias de cada fabricante funcionan por su cuenta, y la aplicación no puede controlarlas.</p>
 <h2>Cuando se comparte, se imprime o se guarda una copia</h2>
-<p>Leviathan solo entrega un documento a otra aplicación cuando se pide expresamente: al usar Compartir, Imprimir, Guardar una copia o al exportar un adjunto. En ese momento el sistema muestra a dónde se envía, y lo que pase después depende de la aplicación o el servicio elegido (por ejemplo, una aplicación de correo o el servicio de impresión), que tiene su propia política de privacidad.</p>
+<p>Leviathan solo entrega un documento a otra aplicación cuando se pide expresamente: al usar Compartir, Imprimir, Guardar una copia, Guardar en el dispositivo, Exportar como ZIP o al exportar un adjunto. En ese momento el sistema muestra a dónde se envía, y lo que pase después depende de la aplicación o el servicio elegido (por ejemplo, una aplicación de correo o el servicio de impresión), que tiene su propia política de privacidad.</p>
 <h2>Servicios de terceros</h2>
 <p>Leviathan no integra servicios de terceros que reciban datos. Usa componentes de código abierto que funcionan dentro de la aplicación (como PDFium para leer los PDF y Tesseract para el reconocimiento de texto); su lista y sus licencias están en Ajustes &gt; Acerca de &gt; Ver licencias de código abierto.</p>
 <h2>Seguridad</h2>
@@ -83,12 +84,13 @@ nav{font-size:.95rem}nav a{color:#2f5bd3}hr{border:0;border-top:1px solid #ddd;m
 <p>To work, the app stores the following in its own folders on the device:</p>
 <ul>
 <li>A copy of each opened document, in the app library, together with any saved changes.</li>
-<li>The list of recent documents, the last page viewed, and the bookmarks and measurement scales of each document.</li>
+<li>The list of recent documents, the last page viewed, the bookmarks and measurement scales of each document, and which documents were created in the app.</li>
+<li>Along with the measurement scales, a fingerprint of the document's content (a number computed from the file, from which it cannot be rebuilt), so the scale can be recovered if the same document is imported again.</li>
 <li>App preferences, such as theme, language and reading options.</li>
-<li>The signature and initials drawn to sign documents. They can be deleted in Tools &gt; Delete saved signatures; signatures already placed on documents do not change.</li>
+<li>The signatures and initials drawn to sign documents, with the names given to them. They can be deleted one by one when choosing a signature (or in Tools &gt; My signature), or all at once in Tools &gt; Delete saved signatures; signatures already placed on documents do not change.</li>
 <li>Page thumbnails and, for very large drawings, a prepared version of the drawing and its image tiles, so they open faster.</li>
 <li>The text recognition (OCR) data, which is included with the app and used only on the device.</li>
-<li>Temporary files while a document is scanned, redacted, password-protected, run through text recognition, shared, printed or saved. They are deleted when each operation ends or, if the app was closed before that, the next time it is opened (except an unfinished scan, which is kept for up to 7 days so it can be continued, as explained above). Copies handed to another app when sharing are kept for at least 24 hours, so that app can read them, and are deleted the next time Leviathan is opened or another document is shared after that period.</li>
+<li>Temporary files while a document is scanned, redacted, password-protected, run through text recognition, shared, printed, saved or exported. They are deleted when each operation ends or, if the app was closed before that, the next time it is opened (except an unfinished scan, which is kept for up to 7 days so it can be continued, as explained above). Copies handed to another app when sharing are kept for at least 24 hours, so that app can read them, and are deleted the next time Leviathan is opened or another document is shared after that period.</li>
 </ul>
 <p>Passwords typed to open or protect a document are used only at that moment and are not stored.</p>
 <h2>Diagnostic log</h2>
@@ -96,8 +98,8 @@ nav{font-size:.95rem}nav a{color:#2f5bd3}hr{border:0;border-top:1px solid #ddd;m
 <h2>How to delete the data</h2>
 <ul>
 <li>"Remove from list" only takes a document off the recent list: the file is not deleted.</li>
-<li>"Delete internal copy" removes from the device the copy kept by the app, with its changes, its thumbnail and the prepared version of large drawings (unless another identical copy in the library still uses it). It asks for confirmation because it cannot be undone. It never deletes the original file opened from another folder.</li>
-<li>"Delete saved signatures", in Tools, removes the saved signature and initials.</li>
+<li>"Delete from Leviathan" removes from the device the copy kept by the app, with its changes, bookmarks, thumbnail and the prepared version of large drawings (unless another identical copy in the library still uses it). One or several documents can be chosen. It asks for confirmation because it cannot be undone. It never deletes the original file opened from another folder. Measurement scales and the content fingerprint are kept, so they can be recovered if the same document is imported again; they are deleted by removing the scale before deleting the document, by clearing the app data or by uninstalling the app.</li>
+<li>"Delete saved signatures", in Tools, removes all saved signatures, initials and their names.</li>
 <li>The app's Android settings allow clearing its cache or all of its data.</li>
 <li>When the app is uninstalled, Android deletes everything it stored on the device, including the internal copies of documents that were not exported.</li>
 </ul>
@@ -105,7 +107,7 @@ nav{font-size:.95rem}nav a{color:#2f5bd3}hr{border:0;border-top:1px solid #ddd;m
 <p>Leviathan has Android backup turned off: it tells the system not to include its data in the cloud backup or in transfers to a new phone. The internal copies of documents, the signatures, the settings and the rest of the app's data stay only on the device. The app has no backup of its own.</p>
 <p>Because of this, documents that are only in the app's library and were not exported (with Save a copy or Share) are lost when the app is uninstalled, when its data is cleared or when changing phones. To keep a document, save a copy outside the app. This setting is applied by Android; some backup or phone-transfer tools made by device manufacturers work on their own, and the app cannot control them.</p>
 <h2>Sharing, printing or saving a copy</h2>
-<p>Leviathan only hands a document to another app when explicitly asked to: when using Share, Print, Save a copy or exporting an attachment. At that moment the system shows where it is going, and what happens next depends on the app or service chosen (for example, an email app or the print service), which has its own privacy policy.</p>
+<p>Leviathan only hands a document to another app when explicitly asked to: when using Share, Print, Save a copy, Save to device, Export as ZIP or exporting an attachment. At that moment the system shows where it is going, and what happens next depends on the app or service chosen (for example, an email app or the print service), which has its own privacy policy.</p>
 <h2>Third-party services</h2>
 <p>Leviathan does not integrate third-party services that receive data. It uses open source components that run inside the app (such as PDFium to read PDFs and Tesseract for text recognition); their list and licenses are in Settings &gt; About &gt; View open source licenses.</p>
 <h2>Security</h2>
